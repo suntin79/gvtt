@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng giá vàng Trung Tín</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Roboto,Arial,Helvetica,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#fff;transform-origin:0 0;overflow:hidden}
+.abs{position:absolute}
+.hd{left:0;top:0;width:1920px;height:300px;background:#0000ff}
+.logo{left:0;top:0;width:250px;height:250px;background:#f00}
+.title{left:250px;right:0;top:18px;text-align:center;color:#fff;font-weight:bold;font-size:84px;line-height:104px}
+.unit{left:30px;top:228px;color:#fff;font-size:34px}
+.bang{left:0;width:1920px;top:218px;text-align:center;color:#fff;font-weight:bold;font-size:66px}
+.clock{right:24px;top:230px;color:#fff;font-size:38px;font-weight:bold}
+.row{left:0;width:1920px;display:flex}
+.row div{box-sizing:border-box;border:2px solid #0000ff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.row .c1{width:46%}.row .c2,.row .c3{width:27%}
+.th{top:300px;height:100px;background:#ff0;color:#0000ff;font-size:76px}
+.th div{background:#ff0}
+.tr{height:195px}
+.tr div{background:#f3f1c0}
+.tr .c1{color:#0000ff;font-size:80px}
+.tr .c2,.tr .c3{color:#f00;font-size:132px}
+.mq{left:0;top:985px;width:1920px;height:95px;background:#0000ff;overflow:hidden}
+.mq span{display:inline-block;white-space:nowrap;padding-left:100%;line-height:95px;font-size:52px;font-weight:bold;color:#ff0;animation:mq 60s linear infinite;-webkit-animation:mq 60s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@-webkit-keyframes mq{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-100%)}}
+#btn{position:fixed;right:8px;bottom:8px;z-index:5;opacity:.12;background:#fff;border:0;border-radius:6px;padding:8px 12px;font:14px Arial;cursor:pointer}
+#btn:hover,#btn:active{opacity:1}
+#ov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9;background:rgba(0,0,0,.7);align-items:center;justify-content:center;font-family:Arial}
+.box{background:#fff;border-radius:10px;padding:20px;width:92%;max-width:420px;box-sizing:border-box}
+.box h3{margin:0 0 12px}
+.box label{display:block;margin:10px 0 3px;font-size:14px;font-weight:bold}
+.box input{width:100%;box-sizing:border-box;padding:10px;font-size:18px;border:1px solid #888;border-radius:6px}
+.g{display:flex;gap:10px}.g div{flex:1}
+.bt{margin-top:14px;display:flex;gap:10px}
+.bt button{flex:1;padding:12px;font-size:16px;border:0;border-radius:6px;cursor:pointer}
+.ok{background:#0000ff;color:#fff}.no{background:#ddd}
+.note{font-size:12px;color:#b00;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs hd"></div>
+  <div class="abs logo">
+    <svg width="250" height="250" viewBox="0 0 250 250"><polygon points="45,45 205,45 235,95 125,170 15,95" fill="#d9a920" stroke="#8a6410" stroke-width="5"/><polygon points="45,45 85,95 125,45 165,95 205,45" fill="#f6d65a"/><polygon points="15,95 235,95 125,170" fill="#b8891a"/><text x="125" y="205" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="36" fill="#d9a920">TRUNG TÍN</text><text x="150" y="238" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="32" fill="#d9a920">Jewelry</text></svg>
+  </div>
+  <div class="abs title">CÔNG TY TNHH VÀNG BẠC ĐÁ QUÝ<br>TRUNG TÍN</div>
+  <div class="abs unit">Đơn vị tính: Triệu đồng/Chỉ</div>
+  <div class="abs bang">BẢNG GIÁ VÀNG</div>
+  <div class="abs clock" id="clock"></div>
+
+  <div class="abs row th"><div class="c1">LOẠI VÀNG</div><div class="c2">MUA VÀO</div><div class="c3">BÁN RA</div></div>
+  <div class="abs row tr" style="top:400px"><div class="c1">VÀNG 9999</div><div class="c2" id="v_g9999_b"></div><div class="c3" id="v_g9999_s"></div></div>
+  <div class="abs row tr" style="top:595px"><div class="c1">VÀNG 970</div><div class="c2" id="v_g970_b"></div><div class="c3" id="v_g970_s"></div></div>
+  <div class="abs row tr" style="top:790px"><div class="c1">VÀNG TÂY 610</div><div class="c2" id="v_g610_b"></div><div class="c3" id="v_g610_s"></div></div>
+
+  <div class="abs mq"><span>CÔNG TY TNHH VÀNG BẠC ĐÁ QUÝ TRUNG TÍN HÂN HẠNH PHỤC VỤ QUÝ KHÁCH - QUÝ KHÁCH VUI LÒNG KIỂM TRA LẠI TIỀN VÀ VÀNG TRƯỚC KHI RỜI KHỎI TIỆM</span></div>
+</div>
+
+<button id="btn">Cập nhật giá</button>
+
+<div id="ov"><div class="box">
+  <div id="pw">
+    <h3>Nhập mật khẩu</h3>
+    <input type="password" id="pwi" placeholder="Mật khẩu">
+    <div class="note" id="pwe"></div>
+    <div class="bt"><button class="no" id="pwc">Hủy</button><button class="ok" id="pwo">Xác nhận</button></div>
+  </div>
+  <div id="ed" style="display:none">
+    <h3>Cập nhật giá vàng</h3>
+    <label>VÀNG 9999</label><div class="g"><div><input id="e_g9999_b" placeholder="Mua vào"></div><div><input id="e_g9999_s" placeholder="Bán ra"></div></div>
+    <label>VÀNG 970</label><div class="g"><div><input id="e_g970_b" placeholder="Mua vào"></div><div><input id="e_g970_s" placeholder="Bán ra"></div></div>
+    <label>VÀNG TÂY 610</label><div class="g"><div><input id="e_g610_b" placeholder="Mua vào"></div><div><input id="e_g610_s" placeholder="Bán ra"></div></div>
+    <div class="note" id="dbn"></div>
+    <div class="bt"><button class="no" id="edc">Đóng</button><button class="ok" id="eds">Lưu &amp; cập nhật</button></div>
+  </div>
+</div></div>
+
+<script>
+// ====== CẤU HÌNH ======
+// Dán địa chỉ Firebase Realtime Database vào đây (không có dấu / ở cuối), ví dụ:
+// var DB_URL = "https://ten-du-an-default-rtdb.asia-southeast1.firebasedatabase.app";
+var DB_URL = "";
+var PASSWORD = "ltt";
+// ======================
+
+var KEYS = ["g9999","g970","g610"];
+var DEF = {g9999:{b:"11,850",s:"12150"},g970:{b:"11,500",s:"11,800"},g610:{b:"7,000",s:"7,500"}};
+var cur = null, lastJson = "";
+
+function $(id){return document.getElementById(id);}
+function fit(){
+  var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+  var x = (window.innerWidth-1920*s)/2, y = (window.innerHeight-1080*s)/2;
+  var t = "translate("+x+"px,"+y+"px) scale("+s+")";
+  $("stage").style.transform = t; $("stage").style.webkitTransform = t;
+}
+window.onresize = fit; fit();
+
+function p2(n){return (n<10?"0":"")+n;}
+function tick(){
+  var d = new Date(Date.now()+7*3600*1000); // giờ Việt Nam (UTC+7)
+  $("clock").textContent = p2(d.getUTCDate())+" / "+p2(d.getUTCMonth()+1)+" / "+d.getUTCFullYear()+" | "+p2(d.getUTCHours())+" : "+p2(d.getUTCMinutes())+" : "+p2(d.getUTCSeconds());
+}
+tick(); setInterval(tick,1000);
+
+function render(p){
+  for(var i=0;i<KEYS.length;i++){
+    var k=KEYS[i];
+    $("v_"+k+"_b").textContent = p[k].b;
+    $("v_"+k+"_s").textContent = p[k].s;
+  }
+  cur = p;
+}
+function valid(p){
+  if(!p) return false;
+  for(var i=0;i<KEYS.length;i++){var k=KEYS[i]; if(!p[k]||typeof p[k].b!=="string"||typeof p[k].s!=="string") return false;}
+  return true;
+}
+function apply(p){
+  var j = JSON.stringify(p);
+  if(j===lastJson) return;
+  lastJson = j; render(p);
+  try{localStorage.setItem("giavang",j);}catch(e){}
+}
+function xhr(method,url,body,cb){
+  var r = new XMLHttpRequest();
+  r.open(method,url,true);
+  r.onreadystatechange=function(){ if(r.readyState===4) cb(r.status>=200&&r.status<300, r.responseText); };
+  r.timeout = 8000;
+  try{ r.send(body||null); }catch(e){ cb(false,""); }
+}
+function pull(){
+  if(!DB_URL) return;
+  xhr("GET",DB_URL+"/prices.json?t="+Date.now(),null,function(ok,txt){
+    if(!ok) return;
+    try{ var p = JSON.parse(txt); if(valid(p)) apply(p); }catch(e){}
+  });
+}
+function save(p,cb){
+  apply(p);
+  if(!DB_URL){ cb(true); return; }
+  xhr("PUT",DB_URL+"/prices.json",JSON.stringify(p),function(ok){ cb(ok); });
+}
+
+// Khởi động: hiển thị bản lưu gần nhất ngay, rồi đồng bộ
+(function(){
+  var p = DEF;
+  try{ var s = localStorage.getItem("giavang"); if(s){ var q = JSON.parse(s); if(valid(q)) p = q; } }catch(e){}
+  apply(p);
+  pull(); setInterval(pull,3000);
+})();
+
+// ====== Chỉnh sửa giá ======
+function show(id){ $("pw").style.display = id==="pw"?"block":"none"; $("ed").style.display = id==="ed"?"block":"none"; }
+$("btn").onclick=function(){ $("ov").style.display="flex"; show("pw"); $("pwi").value=""; $("pwe").textContent=""; setTimeout(function(){$("pwi").focus();},50); };
+$("pwc").onclick=$("edc").onclick=function(){ $("ov").style.display="none"; };
+function checkPw(){
+  if($("pwi").value===PASSWORD){
+    for(var i=0;i<KEYS.length;i++){ var k=KEYS[i]; $("e_"+k+"_b").value=cur[k].b; $("e_"+k+"_s").value=cur[k].s; }
+    $("dbn").textContent = DB_URL ? "" : "Chưa kết nối cơ sở dữ liệu: giá chỉ lưu trên thiết bị này, tivi sẽ không tự cập nhật.";
+    show("ed");
+  } else { $("pwe").textContent="Sai mật khẩu"; }
+}
+$("pwo").onclick=checkPw;
+$("pwi").onkeydown=function(e){ if(e.keyCode===13) checkPw(); };
+$("eds").onclick=function(){
+  var p = {};
+  for(var i=0;i<KEYS.length;i++){ var k=KEYS[i]; p[k]={b:$("e_"+k+"_b").value.replace(/^\s+|\s+$/g,""), s:$("e_"+k+"_s").value.replace(/^\s+|\s+$/g,"")}; }
+  save(p,function(ok){
+    if(ok){ $("ov").style.display="none"; }
+    else { $("dbn").textContent="Lưu thất bại, kiểm tra mạng hoặc cấu hình DB_URL."; }
+  });
+};
+</script>
+</body>
+</html>
